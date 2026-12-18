@@ -1,0 +1,42 @@
+<FrameLayout android:background="#88020B24" android:id="@+id/alt_ingame_overlay" android:layout_height="match_parent" android:layout_width="match_parent" android:visibility="gone" xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- HUD Modules (Draggable sa Editor Mode) -->
+    <TextView android:background="@drawable/bg_alt_card" android:id="@+id/hud_fps" android:layout_height="wrap_content" android:layout_marginStart="16dp" android:layout_marginTop="58dp" android:layout_width="wrap_content" android:paddingBottom="5dp" android:paddingEnd="10dp" android:paddingStart="10dp" android:paddingTop="5dp" android:text="ALT FPS: 120" android:textColor="@color/alt_text_white" android:textSize="11sp" android:textStyle="bold"/>
+
+    <TextView android:background="@drawable/bg_alt_card" android:id="@+id/hud_afk" android:layout_gravity="top|end" android:layout_height="wrap_content" android:layout_marginEnd="16dp" android:layout_marginTop="58dp" android:layout_width="wrap_content" android:paddingBottom="5dp" android:paddingEnd="10dp" android:paddingStart="10dp" android:paddingTop="5dp" android:text="AFK TIMER: 00:00:00" android:textColor="@color/alt_status_ready" android:textSize="11sp" android:textStyle="bold"/>
+
+    <!-- Top Overlay Controls -->
+    <LinearLayout android:layout_gravity="top|center_horizontal" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:layout_width="wrap_content" android:orientation="horizontal">
+
+        <Button android:background="@drawable/bg_alt_play" android:id="@+id/btn_overlay_menu" android:layout_height="36dp" android:layout_marginEnd="6dp" android:layout_width="wrap_content" android:paddingEnd="12dp" android:paddingStart="12dp" android:text="ALT Menu" android:textAllCaps="false" android:textColor="@color/alt_text_white" android:textSize="11sp"/>
+
+        <Button android:background="@drawable/bg_alt_card" android:id="@+id/btn_hud_snap" android:layout_height="36dp" android:layout_marginEnd="6dp" android:layout_width="wrap_content" android:paddingEnd="12dp" android:paddingStart="12dp" android:text="Snap: ON" android:textAllCaps="false" android:textColor="@color/alt_text_white" android:textSize="11sp"/>
+
+        <Button android:background="@drawable/bg_alt_card" android:id="@+id/btn_hud_reset" android:layout_height="36dp" android:layout_marginEnd="6dp" android:layout_width="wrap_content" android:paddingEnd="12dp" android:paddingStart="12dp" android:text="Reset" android:textAllCaps="false" android:textColor="@color/alt_text_white" android:textSize="11sp"/>
+
+        <Button android:background="@drawable/bg_alt_card" android:id="@+id/btn_overlay_close" android:layout_height="36dp" android:layout_width="wrap_content" android:paddingEnd="12dp" android:paddingStart="12dp" android:text="Exit HUD" android:textAllCaps="false" android:textColor="@color/alt_text_white" android:textSize="11sp"/>
+    </LinearLayout>
+
+    <!-- Left Touch Pad (AFK / Movement) -->
+    <LinearLayout android:layout_gravity="bottom|start" android:layout_height="wrap_content" android:layout_margin="16dp" android:layout_width="wrap_content" android:orientation="vertical">
+
+        <Button android:background="@drawable/bg_alt_card" android:id="@+id/btn_touch_fwd" android:layout_gravity="center_horizontal" android:layout_height="44dp" android:layout_marginBottom="4dp" android:layout_width="64dp" android:text="W" android:textColor="@color/alt_text_white"/>
+
+        <LinearLayout android:layout_height="wrap_content" android:layout_width="wrap_content" android:orientation="horizontal">
+
+            <Button android:background="@drawable/bg_alt_card" android:id="@+id/btn_touch_left" android:layout_height="44dp" android:layout_marginEnd="4dp" android:layout_width="64dp" android:text="A" android:textColor="@color/alt_text_white"/>
+
+            <Button android:background="@drawable/bg_alt_card" android:id="@+id/btn_touch_back" android:layout_height="44dp" android:layout_marginEnd="4dp" android:layout_width="64dp" android:text="S" android:textColor="@color/alt_text_white"/>
+
+            <Button android:background="@drawable/bg_alt_card" android:id="@+id/btn_touch_right" android:layout_height="44dp" android:layout_width="64dp" android:text="D" android:textColor="@color/alt_text_white"/>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Right Action Buttons -->
+    <LinearLayout android:layout_gravity="bottom|end" android:layout_height="wrap_content" android:layout_margin="16dp" android:layout_width="wrap_content" android:orientation="horizontal">
+
+        <Button android:background="@drawable/bg_alt_card" android:id="@+id/btn_touch_jump" android:layout_height="48dp" android:layout_marginEnd="8dp" android:layout_width="76dp" android:text="JUMP" android:textColor="@color/alt_text_white" android:textSize="11sp"/>
+
+        <Button android:background="@drawable/bg_alt_play" android:id="@+id/btn_touch_sec" android:layout_height="48dp" android:layout_width="76dp" android:text="AFK" android:textColor="@color/alt_text_white" android:textSize="11sp"/>
+    </LinearLayout>
+</FrameLayout>
