@@ -1,1 +1,5 @@
-<string name="Alt Launcher">ALT LAUNCHER</string>
+<resources>
+    <string name="app_name">ALT LAUNCHER</string>
+    <string name="brand_short">ALT</string>
+    <string name="brand_full">ALT LAUNCHER</string>
+</resources>
