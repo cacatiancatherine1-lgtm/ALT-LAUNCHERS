@@ -1,0 +1,9 @@
+<resources>
+    <color name="alt_bg_primary">#0B0912</color>
+    <color name="alt_bg_surface">#141022</color>
+    <color name="alt_bg_elevated">#1E1733</color>
+    <color name="alt_text_primary">#F6F4FF</color>
+    <color name="alt_text_muted">#A69EC7</color>
+    <color name="alt_accent">#8B5CF6</color>
+    <color name="alt_accent_hover">#7C3AED</color>
+</resources>
