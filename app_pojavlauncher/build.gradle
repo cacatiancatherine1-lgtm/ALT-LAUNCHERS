@@ -1,0 +1,6 @@
+android {
+    defaultConfig {
+        applicationId "com.altlauncher.afk"
+        // (huwag mong galawin ang minSdk / targetSdk / versionCode)
+    }
+}
