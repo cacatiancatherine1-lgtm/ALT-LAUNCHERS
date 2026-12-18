@@ -1,5 +1,11 @@
 <resources>
-    <string name="app_name">ALT LAUNCHER</string>
-    <string name="alt_brand_short">ALT</string>
-    <string name="alt_brand_full">ALT LAUNCHER</string>
+    <color name="alt_bg_primary">#F8FCFF</color>
+    <color name="alt_bg_surface">#FFFFFF</color>
+    <color name="alt_bg_card">#EAF9FC</color>
+    <color name="alt_cyan_primary">#00BCD4</color>
+    <color name="alt_cyan_dark">#0097A7</color>
+    <color name="alt_cyan_soft">#B2EBF2</color>
+    <color name="alt_text_primary">#0D1B2A</color>
+    <color name="alt_text_muted">#4B6374</color>
+    <color name="alt_border">#80DEEA</color>
 </resources>
