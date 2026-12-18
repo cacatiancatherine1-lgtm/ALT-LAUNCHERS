@@ -37,6 +37,18 @@ android {
     }
 }
 
+// Keep Kotlin runtime artifacts on one compatible version. Older AndroidX
+// transitive dependencies may otherwise pull the pre-1.8 jdk7/jdk8 split jars.
+configurations.configureEach {
+    resolutionStrategy.eachDependency { details ->
+        if (details.requested.group == 'org.jetbrains.kotlin' &&
+                details.requested.name in ['kotlin-stdlib', 'kotlin-stdlib-jdk7', 'kotlin-stdlib-jdk8']) {
+            details.useVersion '1.8.22'
+            details.because 'Avoid duplicate Kotlin runtime classes from mixed stdlib versions'
+        }
+    }
+}
+
 dependencies {
     implementation 'androidx.appcompat:appcompat:1.7.0'
     implementation 'androidx.constraintlayout:constraintlayout:2.2.0'
