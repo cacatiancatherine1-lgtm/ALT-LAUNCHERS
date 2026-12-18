@@ -33,48 +33,29 @@ object UpdateChecker {
 
                 if (remoteCode > currentVersionCode && apkUrl.isNotBlank()) {
                     activity.runOnUiThread {
-                        showUpdateDialog(activity, remoteName, notes, apkUrl, force)
+                        AlertDialog.Builder(activity)
+                            .setTitle("ALT LAUNCHER $remoteName")
+                            .setMessage(notes)
+                            .setCancelable(!force)
+                            .setPositiveButton("Update") { _, _ ->
+                                val req = DownloadManager.Request(Uri.parse(apkUrl))
+                                    .setTitle("ALT LAUNCHER $remoteName")
+                                    .setDescription("Downloading launcher update...")
+                                    .setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
+                                    .setDestinationInExternalPublicDir(
+                                        Environment.DIRECTORY_DOWNLOADS,
+                                        "alt-launcher-$remoteName.apk"
+                                    )
+                                val dm = activity.getSystemService(Context.DOWNLOAD_SERVICE) as DownloadManager
+                                dm.enqueue(req)
+                            }
+                            .apply { if (!force) setNegativeButton("Later", null) }
+                            .show()
                     }
                 }
             } catch (_: Exception) {
-                // Ignore offline/network errors on startup so launcher still opens
+                // Ignore network errors on startup
             }
         }
-    }
-
-    private fun showUpdateDialog(
-        activity: Activity,
-        versionName: String,
-        notes: String,
-        apkUrl: String,
-        force: Boolean
-    ) {
-        AlertDialog.Builder(activity)
-            .setTitle("ALT LAUNCHER $versionName")
-            .setMessage(notes)
-            .setCancelable(!force)
-            .setPositiveButton("Update") { _, _ ->
-                startApkDownload(activity, apkUrl, versionName)
-            }
-            .apply {
-                if (!force) {
-                    setNegativeButton("Later", null)
-                }
-            }
-            .show()
-    }
-
-    private fun startApkDownload(context: Context, apkUrl: String, versionName: String) {
-        val request = DownloadManager.Request(Uri.parse(apkUrl))
-            .setTitle("ALT LAUNCHER $versionName")
-            .setDescription("Downloading launcher update...")
-            .setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
-            .setDestinationInExternalPublicDir(
-                Environment.DIRECTORY_DOWNLOADS,
-                "alt-launcher-$versionName.apk"
-            )
-
-        val dm = context.getSystemService(Context.DOWNLOAD_SERVICE) as DownloadManager
-        dm.enqueue(request)
     }
 }
