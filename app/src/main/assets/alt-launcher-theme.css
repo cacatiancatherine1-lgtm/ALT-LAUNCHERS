@@ -1,0 +1,16 @@
+:root {
+  --alt-bg-primary: #0b0912;
+  --alt-bg-surface: #141022;
+  --alt-bg-elevated: #1e1733;
+  --alt-text-primary: #f6f4ff;
+  --alt-text-muted: #a69ec7;
+  --alt-accent: #8b5cf6;
+  --alt-accent-hover: #7c3aed;
+  --alt-border: rgba(139, 92, 246, 0.35);
+}
+
+body.alt-launcher {
+  background: var(--alt-bg-primary);
+  color: var(--alt-text-primary);
+  margin: 0;
+}
