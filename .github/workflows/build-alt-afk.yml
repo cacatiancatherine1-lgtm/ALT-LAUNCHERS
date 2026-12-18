@@ -46,4 +46,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: ALT-LAUNCHER-AFK-debug
-          path: app_pojavlauncher/build/outputs/apk/debug/*.apk
+          path: build/outputs/apk/debug/*.apk
