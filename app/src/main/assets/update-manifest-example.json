@@ -1,0 +1,7 @@
+{
+  "versionCode": 2,
+  "versionName": "1.1.0",
+  "forceUpdate": false,
+  "apkUrl": "https://github.com/YOUR_USER/alt-launcher/releases/download/v1.1.0/alt-launcher.apk",
+  "changelog": "Fixed PLAY launch flow, updated ALT theme, and added auto-update."
+}
