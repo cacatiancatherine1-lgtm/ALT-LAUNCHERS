@@ -32,9 +32,17 @@ jobs:
           gradle :app:assembleDebug --stacktrace --no-daemon --warning-mode=summary 2>&1 | tee build.log
           grep -n -C 5 -E "FAILURE:|What went wrong:|Caused by:|Execution failed" build.log || true
           exit ${PIPESTATUS[0]}
-          
+
+      - name: Locate built APK
+        run: |
+          find . -type f -name "*.apk" -print
+
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: ALT-LAUNCHER-AFK-debug
-          path: build/outputs/apk/debug/*.apk
+          path: |
+            build/outputs/apk/debug/*.apk
+            app/build/outputs/apk/debug/*.apk
+            **/*.apk
+          if-no-files-found: error
