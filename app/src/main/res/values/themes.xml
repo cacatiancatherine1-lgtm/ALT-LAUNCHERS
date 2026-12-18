@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.AltLauncher" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="android:windowBackground">@color/alt_bg_primary</item>
+        <item name="colorPrimary">@color/alt_accent</item>
+        <item name="colorSurface">@color/alt_bg_surface</item>
+    </style>
+</resources>
