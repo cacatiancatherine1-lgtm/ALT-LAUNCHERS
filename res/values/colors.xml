@@ -1,0 +1,9 @@
+<resources>
+    <color name="alt_bg_dark">#020B24</color>
+    <color name="alt_panel_stroke">#1A5BFF</color>
+    <color name="alt_panel_fill">#6606183D</color>
+    <color name="alt_btn_blue_start">#00C6FF</color>
+    <color name="alt_btn_blue_end">#0052FF</color>
+    <color name="alt_status_ready">#00E676</color>
+    <color name="alt_text_white">#FFFFFF</color>
+</resources>
