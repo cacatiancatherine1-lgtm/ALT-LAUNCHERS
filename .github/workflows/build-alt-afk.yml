@@ -41,13 +41,8 @@ jobs:
           find . -path "*/outputs/*" -maxdepth 5 -print || true
 
       - name: Upload APK artifact
-        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: ALT-LAUNCHER-AFK-debug
-          path: |
-            build/outputs/apk/**/*.apk
-            app/build/outputs/apk/**/*.apk
-            build/outputs/bundle/**/*.aab
-            build.log
-          if-no-files-found: warn
+          path: build/outputs/apk/debug/*.apk
+          if-no-files-found: error
