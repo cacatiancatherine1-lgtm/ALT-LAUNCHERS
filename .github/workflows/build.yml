@@ -20,23 +20,35 @@ jobs:
           distribution: temurin
           java-version: "21"
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-        with:
-          accept-android-sdk-licenses: true
-
-      - name: Accept remaining SDK licenses (non-interactive)
+      - name: Accept Android SDK licenses (preinstalled SDK)
         run: |
-          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses || true
+          SDK_ROOT="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          if [ -x "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" ]; then
+            yes | "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$SDK_ROOT" --licenses || true
+          elif [ -x "$SDK_ROOT/cmdline-tools/16.0/bin/sdkmanager" ]; then
+            yes | "$SDK_ROOT/cmdline-tools/16.0/bin/sdkmanager" --sdk_root="$SDK_ROOT" --licenses || true
+          fi
 
-      - name: Grant execute permission for gradlew
-        run: chmod +x gradlew
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
 
       - name: Build Debug APK
-        run: ./gradlew :app_pojavlauncher:assembleDebug --stacktrace
+        run: |
+          gradle :app:assembleDebug --stacktrace --no-daemon --warning-mode=summary 2>&1 | tee build.log
+          grep -n -C 5 -E "FAILURE:|What went wrong:|Caused by:|Execution failed" build.log || true
+          exit ${PIPESTATUS[0]}
+
+      - name: Inspect build outputs
+        run: |
+          find . \( -name "*.apk" -o -name "*.aab" \) -print || true
 
       - name: Upload APK artifact
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: ALT-LAUNCHER-AFK-debug
-          path: app_pojavlauncher/build/outputs/apk/debug/*.apk
+          path: |
+            build/outputs/apk/**/*.apk
+            app/build/outputs/apk/**/*.apk
+            build.log
+          if-no-files-found: warn
