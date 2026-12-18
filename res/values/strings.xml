@@ -1,3 +1,5 @@
 <resources>
     <string name="app_name">ALT LAUNCHER</string>
+    <string name="alt_status_ready">READY TO PLAY</string>
+    <string name="alt_play">PLAY</string>
 </resources>
