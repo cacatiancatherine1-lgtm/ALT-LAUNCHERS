@@ -1,51 +1,330 @@
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/alt_root"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="@color/alt_bg_dark">
 
+    <!-- Background + animated particles -->
     <com.altlauncher.afk.ParticleBackgroundView
         android:id="@+id/alt_bg_particles"
         android:layout_width="match_parent"
         android:layout_height="match_parent" />
 
-    <TextView
-        android:id="@+id/tv_alt_title"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="20dp"
-        android:layout_marginTop="16dp"
-        android:text="@string/app_name"
-        android:textColor="@color/alt_text_white"
-        android:textSize="18sp"
-        android:textStyle="bold"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <TextView
-        android:id="@+id/tv_alt_status"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:layout_marginEnd="20dp"
-        android:text="READY"
-        android:textColor="@color/alt_status_ready"
-        android:textSize="12sp"
-        android:textStyle="bold"
+    <!-- TOP BAR -->
+    <LinearLayout
+        android:id="@+id/top_bar"
+        android:layout_width="0dp"
+        android:layout_height="46dp"
+        android:layout_marginStart="12dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="12dp"
+        android:background="@drawable/bg_alt_card"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
 
-    <Button
-        android:id="@+id/btn_alt_play"
-        android:layout_width="180dp"
+        <TextView
+            android:id="@+id/tv_alt_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/app_name"
+            android:textColor="@color/alt_text_white"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tv_alt_account"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:background="@drawable/bg_alt_card"
+            android:paddingStart="10dp"
+            android:paddingTop="4dp"
+            android:paddingEnd="10dp"
+            android:paddingBottom="4dp"
+            android:text="ALT_AFK"
+            android:textColor="#C9D8FF"
+            android:textSize="11sp" />
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <TextView
+            android:id="@+id/tv_alt_status"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/alt_status_ready"
+            android:textColor="@color/alt_status_ready"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- LEFT SIDEBAR (Home, Versions, Mods, Accounts, Settings) -->
+    <LinearLayout
+        android:id="@+id/left_sidebar"
+        android:layout_width="82dp"
+        android:layout_height="0dp"
+        android:layout_marginStart="12dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="8dp"
+        android:background="@drawable/bg_alt_card"
+        android:orientation="vertical"
+        android:padding="6dp"
+        app:layout_constraintBottom_toTopOf="@+id/bottom_bar"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/top_bar">
+
+        <Button
+            android:id="@+id/btn_home"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginBottom="6dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_alt_play"
+            android:text="Home"
+            android:textAllCaps="false"
+            android:textColor="@color/alt_text_white"
+            android:textSize="11sp" />
+
+        <Button
+            android:id="@+id/btn_versions"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginBottom="6dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_alt_card"
+            android:text="Versions"
+            android:textAllCaps="false"
+            android:textColor="@color/alt_text_white"
+            android:textSize="11sp" />
+
+        <Button
+            android:id="@+id/btn_mods"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginBottom="6dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_alt_card"
+            android:text="Mods"
+            android:textAllCaps="false"
+            android:textColor="@color/alt_text_white"
+            android:textSize="11sp" />
+
+        <Button
+            android:id="@+id/btn_accounts"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginBottom="6dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_alt_card"
+            android:text="Accounts"
+            android:textAllCaps="false"
+            android:textColor="@color/alt_text_white"
+            android:textSize="11sp" />
+
+        <Button
+            android:id="@+id/btn_settings"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_alt_card"
+            android:text="Settings"
+            android:textAllCaps="false"
+            android:textColor="@color/alt_text_white"
+            android:textSize="11sp" />
+    </LinearLayout>
+
+    <!-- CENTER STAGE (Scenery + Skin Preview + Tab Container) -->
+    <FrameLayout
+        android:id="@+id/center_stage"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginStart="10dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="10dp"
+        android:layout_marginBottom="8dp"
+        android:background="@drawable/bg_alt_card"
+        app:layout_constraintBottom_toTopOf="@+id/bottom_bar"
+        app:layout_constraintEnd_toStartOf="@+id/right_sidebar"
+        app:layout_constraintStart_toEndOf="@+id/left_sidebar"
+        app:layout_constraintTop_toBottomOf="@+id/top_bar">
+
+        <ImageView
+            android:id="@+id/iv_skin_preview"
+            android:layout_width="150dp"
+            android:layout_height="match_parent"
+            android:layout_gravity="end|center_vertical"
+            android:layout_marginEnd="24dp"
+            android:contentDescription="ALT Launcher Skin Preview"
+            android:scaleType="fitCenter" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="start|bottom"
+            android:layout_margin="16dp"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tv_instance_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="ALT Client • 1.21.1"
+                android:textColor="@color/alt_text_white"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tv_instance_sub"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Fabric + AFK HUD Ready"
+                android:textColor="#9EC5FF"
+                android:textSize="12sp" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <!-- RIGHT SIDEBAR (Profiles, Skins, HUD, Controls) -->
+    <LinearLayout
+        android:id="@+id/right_sidebar"
+        android:layout_width="76dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="12dp"
+        android:layout_marginBottom="8dp"
+        android:background="@drawable/bg_alt_card"
+        android:orientation="vertical"
+        android:padding="6dp"
+        app:layout_constraintBottom_toTopOf="@+id/bottom_bar"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/top_bar">
+
+        <Button
+            android:id="@+id/btn_profiles"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginBottom="6dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_alt_card"
+            android:text="Profiles"
+            android:textAllCaps="false"
+            android:textColor="@color/alt_text_white"
+            android:textSize="10sp" />
+
+        <Button
+            android:id="@+id/btn_skins"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginBottom="6dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_alt_card"
+            android:text="Skins"
+            android:textAllCaps="false"
+            android:textColor="@color/alt_text_white"
+            android:textSize="10sp" />
+
+        <Button
+            android:id="@+id/btn_hud"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginBottom="6dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_alt_card"
+            android:text="HUD"
+            android:textAllCaps="false"
+            android:textColor="@color/alt_text_white"
+            android:textSize="10sp" />
+
+        <Button
+            android:id="@+id/btn_import"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_alt_card"
+            android:text="Import"
+            android:textAllCaps="false"
+            android:textColor="@color/alt_text_white"
+            android:textSize="10sp" />
+    </LinearLayout>
+
+    <!-- BOTTOM BAR -->
+    <LinearLayout
+        android:id="@+id/bottom_bar"
+        android:layout_width="0dp"
         android:layout_height="52dp"
-        android:layout_marginEnd="20dp"
-        android:layout_marginBottom="18dp"
-        android:background="@drawable/bg_alt_play"
-        android:text="PLAY"
-        android:textColor="@color/alt_text_white"
-        android:textStyle="bold"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="12dp"
+        android:layout_marginBottom="8dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <TextView
+            android:id="@+id/chip_version"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="6dp"
+            android:background="@drawable/bg_alt_card"
+            android:paddingStart="12dp"
+            android:paddingTop="8dp"
+            android:paddingEnd="12dp"
+            android:paddingBottom="8dp"
+            android:text="1.21.1"
+            android:textColor="@color/alt_text_white"
+            android:textSize="12sp" />
+
+        <TextView
+            android:id="@+id/chip_loader"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="6dp"
+            android:background="@drawable/bg_alt_card"
+            android:paddingStart="12dp"
+            android:paddingTop="8dp"
+            android:paddingEnd="12dp"
+            android:paddingBottom="8dp"
+            android:text="Fabric"
+            android:textColor="@color/alt_text_white"
+            android:textSize="12sp" />
+
+        <TextView
+            android:id="@+id/chip_java"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_alt_card"
+            android:paddingStart="12dp"
+            android:paddingTop="8dp"
+            android:paddingEnd="12dp"
+            android:paddingBottom="8dp"
+            android:text="Java 21"
+            android:textColor="@color/alt_text_white"
+            android:textSize="12sp" />
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <Button
+            android:id="@+id/btn_alt_play"
+            android:layout_width="170dp"
+            android:layout_height="48dp"
+            android:background="@drawable/bg_alt_play"
+            android:text="@string/alt_play"
+            android:textAllCaps="true"
+            android:textColor="@color/alt_text_white"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+    </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
