@@ -33,16 +33,21 @@ jobs:
           grep -n -C 5 -E "FAILURE:|What went wrong:|Caused by:|Execution failed" build.log || true
           exit ${PIPESTATUS[0]}
 
-      - name: Locate built APK
+      - name: Inspect build outputs
         run: |
-          find . -type f -name "*.apk" -print
+          echo "=== APK / AAB files ==="
+          find . \( -name "*.apk" -o -name "*.aab" \) -print || true
+          echo "=== outputs folders ==="
+          find . -path "*/outputs/*" -maxdepth 5 -print || true
 
       - name: Upload APK artifact
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: ALT-LAUNCHER-AFK-debug
           path: |
-            build/outputs/apk/debug/*.apk
-            app/build/outputs/apk/debug/*.apk
-            **/*.apk
-          if-no-files-found: error
+            build/outputs/apk/**/*.apk
+            app/build/outputs/apk/**/*.apk
+            build/outputs/bundle/**/*.aab
+            build.log
+          if-no-files-found: warn
