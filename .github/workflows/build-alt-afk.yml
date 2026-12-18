@@ -22,7 +22,12 @@ jobs:
 
       - name: Accept Android SDK licenses (preinstalled SDK)
         run: |
-          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses || true
+          SDK_ROOT="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          if [ -x "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" ]; then
+            yes | "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$SDK_ROOT" --licenses || true
+          elif [ -x "$SDK_ROOT/cmdline-tools/16.0/bin/sdkmanager" ]; then
+            yes | "$SDK_ROOT/cmdline-tools/16.0/bin/sdkmanager" --sdk_root="$SDK_ROOT" --licenses || true
+          fi
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -35,14 +40,15 @@ jobs:
 
       - name: Inspect build outputs
         run: |
-          echo "=== APK / AAB files ==="
           find . \( -name "*.apk" -o -name "*.aab" \) -print || true
-          echo "=== outputs folders ==="
-          find . -path "*/outputs/*" -maxdepth 5 -print || true
 
       - name: Upload APK artifact
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: ALT-LAUNCHER-AFK-debug
-          path: build/outputs/apk/debug/*.apk
-          if-no-files-found: error
+          path: |
+            build/outputs/apk/**/*.apk
+            app/build/outputs/apk/**/*.apk
+            build.log
+          if-no-files-found: warn
