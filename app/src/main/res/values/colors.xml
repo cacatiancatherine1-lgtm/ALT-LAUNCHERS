@@ -1,9 +1,5 @@
 <resources>
-    <color name="alt_bg_space">#050712</color>
-    <color name="alt_panel_bg">#B8080C1C</color>
-    <color name="alt_border_glow">#8B5CF6</color>
-    <color name="alt_accent_play">#7C3AED</color>
-    <color name="alt_text_main">#F5F3FF</color>
-    <color name="alt_modal_bg">#FFFFFF</color>
-    <color name="alt_modal_text">#111827</color>
+    <string name="app_name">ALT LAUNCHER</string>
+    <string name="alt_brand_short">ALT</string>
+    <string name="alt_brand_full">ALT LAUNCHER</string>
 </resources>
